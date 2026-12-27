@@ -1,0 +1,53 @@
+@import "tailwindcss";
+@import "@fontsource-variable/familjen-grotesk";
+@import "@fontsource-variable/hanken-grotesk";
+
+@theme {
+  --font-display: "Familjen Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Hanken Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --color-ink: #2b0a14;
+  --color-soft: #6d5058;
+  --color-line: #e7dadd;
+  --color-mist: #f8f3f4;
+  --color-wine: #6b1228;
+  --color-wine-deep: #4f0b1c;
+  --color-blush: #f0bfc7;
+  --color-butter: #f2d67f;
+  --color-sky: #bfdaea;
+  --color-moss: #5f6b3a;
+  --color-good: #2f6b3c;
+  --color-warn: #8a5300;
+  --color-bad: #b3261e;
+
+  --animate-drawer: drawer 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+  --animate-fade: fade 0.2s ease-out;
+  --animate-pop: pop 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
+
+  @keyframes drawer { from { transform: translateX(100%); } }
+  @keyframes fade { from { opacity: 0; } }
+  @keyframes pop { 0% { transform: scale(0.6); } }
+}
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-white font-sans text-ink antialiased; }
+  h1, h2, h3 { @apply font-display font-semibold tracking-tight text-balance; }
+  button, [role="button"], summary, select { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 2px solid var(--color-wine); outline-offset: 2px; }
+  ::selection { background: var(--color-butter); }
+  summary::-webkit-details-marker { display: none; }
+  dialog { margin: auto; }
+  @media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  }
+}
+
+@utility wrap { @apply mx-auto w-full max-w-[1400px] px-4 sm:px-6 lg:px-10; }
+@utility field {
+  @apply h-11 w-full rounded-md border border-[#a98f96] bg-white px-3 text-base text-ink placeholder:text-[#8c747b] sm:text-[15px];
+  &:hover { border-color: var(--color-ink); }
+  &[aria-invalid="true"] { border-color: var(--color-bad); }
+  &:disabled { @apply bg-mist text-soft; }
+}

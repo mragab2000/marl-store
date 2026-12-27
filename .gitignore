@@ -1,0 +1,32 @@
+# dependencies
+node_modules/
+
+# build output
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+
+# generated Prisma client (rebuilt by npm install)
+src/generated/
+
+# secrets: only the example is committed
+.env
+.env.*
+!.env.example
+
+# uploaded product images
+storage/
+
+# tests
+test-results/
+playwright-report/
+coverage/
+
+# logs, editors, OS
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.vercel/
