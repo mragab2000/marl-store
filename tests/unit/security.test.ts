@@ -42,8 +42,14 @@ describe("input validation", () => {
 it("makes tidy slugs", () => expect(slugify("  Café & Crème: N°2! ")).toBe("cafe-creme-n-2"));
 
 describe("databaseUrl", () => {
-  it("allows key retrieval on this machine only", () => {
+  it("allows key retrieval on this machine and Railway's private network", () => {
     expect(databaseUrl("mysql://u:p%40ss@127.0.0.1:3306/x")).toContain("allowPublicKeyRetrieval=true");
-    expect(databaseUrl("mysql://u:p@db.example.com:3306/x")).not.toContain("allowPublicKeyRetrieval");
+    expect(databaseUrl("mysql://u:p%40ss@mysql.railway.internal:3306/railway")).toBe("mysql://u:p%40ss@mysql.railway.internal:3306/railway?allowPublicKeyRetrieval=true");
+  });
+  it.each(["db.example.com", "x.proxy.rlwy.net", "railway.internal.example.com", "fakerailway.internal"])("leaves %s alone", (host) => {
+    expect(databaseUrl(`mysql://u:p@${host}:3306/x`)).not.toContain("allowPublicKeyRetrieval");
+  });
+  it("keeps a choice made in the address", () => {
+    expect(databaseUrl("mysql://u:p@mysql.railway.internal:3306/x?allowPublicKeyRetrieval=false")).toContain("allowPublicKeyRetrieval=false");
   });
 });
